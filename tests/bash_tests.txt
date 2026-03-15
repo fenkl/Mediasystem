@@ -1,0 +1,32 @@
+### AUTH START ###
+
+# Login
+curl -i -c cookies.txt -H "Content-Type: application/json" \
+  -d '{"username":"user","password":"pass"}' \
+  http://localhost:5001/api/auth/login
+
+# Session prüfen
+curl -i -b cookies.txt http://localhost:5001/api/auth/me
+
+# Logout
+curl -i -b cookies.txt -X POST http://localhost:5001/api/auth/logout
+
+### AUTH ENDE ###
+
+
+### MEDIAPC-ROUTEN START ###
+
+# Nächsten Eintrag holen
+curl -s -X POST http://localhost:26015/api/mediapc/playlist/next \
+  -H "Content-Type: application/json" -d '{"current_url_index":0}' | jq
+
+# Datei ausliefern
+curl -I "http://localhost:26015/api/mediapc/uploads?pgid=123&filename=foo/bar.png"
+
+# Fehler-Endpoint (jetzt JSON)
+curl -s "http://localhost:26015/api/mediapc/error?fehlermeldung=test" | jq
+
+### MEDIAPC-ROUTEN ENDE ###
+
+
+

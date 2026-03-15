@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.ticker-container {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    display: none;
+    z-index: 1000;
+}
+
+.ticker-wrapper {
+    height: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker-transition {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker linear infinite;
+    height: 100%;
+    line-height: 50px;
+}
+
+@keyframes ticker {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+#livetickertext {
+    display: inline-block;
+    white-space: nowrap;
+    line-height: 50px;
+    font-size: 28px;
+    padding-right: 100px;
+}
+
+.ticker-image {
+    height: 30px;
+    width: auto;
+    vertical-align: middle;
+    margin: 0 10px;
+}
+
+#connectionerrorModal {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+.fade-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.5s ease-in-out;
+}
+#image-container {
+    position: relative !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden;
+}
+.fade-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100% !important;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+#video-container {
+    width: 100vw !important;
+    height: 100vh !important;
+    position: relative !important;
+    overflow: hidden;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fehler</title>
+<style>
+    body {
+        background-color: red;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+        font-size: 40px
+    }
+</style>
+</head>
+<body>
+    <h1>Es ist ein Fehler aufgetreten</h1>
+    <p>{{ fehlermeldung }}</p>
+    <p>Versuche es erneut in: <span id="countdown">30</span> Sekunden</p>
+
+    <script>
+        // Funktion, um den Timer zu aktualisieren
+        function aktualisiereCountdown(sekunden) {
+            document.getElementById("countdown").innerText = sekunden;
+        }
+
+        // Starte den Timer mit 30 Sekunden
+        var verbleibendeSekunden = 30;
+        aktualisiereCountdown(verbleibendeSekunden);
+
+        // Funktion zum Aktualisieren des Timers alle 1 Sekunde
+        function aktualisiereTimer() {
+            verbleibendeSekunden--;
+            if (verbleibendeSekunden >= 0) {
+                aktualisiereCountdown(verbleibendeSekunden);
+            } else {
+                // Timer abgelaufen, leite zur Index-Seite weiter
+                window.location.href = "/admin";
+            }
+        }
+
+        // Starte den Timer und aktualisiere ihn alle 1 Sekunde
+        var timer = setInterval(aktualisiereTimer, 1000);
+    </script>
+</body>
+</html>

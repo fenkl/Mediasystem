@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/base.css') }}">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+    <!-- Jquery lokal (wird von Bootstrap JS benötigt)-->
+    <script src="{{ url_for('static', filename='js/jquery-3.7.1.min.js') }}"></script>
+
+    <!-- Optional: Bootstrap JavaScript (for tooltips, popovers, etc.) -->
+    <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mediasystem Admin{% endblock %}</title>
+</head>
+<body>
+    <div class="main-content">
+        {% block content %}{% endblock %}
+
+    <footer class="footer bg-dark text-white text-center py-3">
+        Copyright &copy; 2024 -- GmbH
+    </footer>
+    </div>
+
+</body>
+
+</html>

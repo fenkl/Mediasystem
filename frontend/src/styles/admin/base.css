@@ -1,0 +1,403 @@
+/* =========================================
+   1. RESET & BASIC SETUP
+   ========================================= */
+body, h1, h2, h3, p, ul, ol, li, form, fieldset, legend {
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   2. VARIABLES (:root)
+   ========================================= */
+:root {
+    /* --- Fonts & Colors Basics --- */
+    --font-family-main: 'Arial', sans-serif;
+
+    /* --- Dark Mode Palette --- */
+    --bg-color-dark: #121212;          /* Hintergrund App */
+    --header-bg-dark: #212529;         /* Hintergrund Header & Tabellen-Header */
+    --text-color-main: #EEEEEE;        /* Haupttext */
+    --text-color-muted: #DDDDDD;       /* Nebentext */
+
+    /* --- BRAND COLORS (Base Blau) --- */
+    --main-brand-color: rgb(0, 147, 209);
+    --main-brand-color-hover: rgb(0, 115, 165); /* 15% dunkler */
+
+    /* --- Mapping Variablen --- */
+    --bg-color: var(--bg-color-dark);
+    --header-text-color: var(--text-color-main);
+
+    /* Buttons & Actions */
+    --input-submit-bg: var(--main-brand-color);
+    --input-submit-hover-bg: var(--main-brand-color-hover);
+
+    /* Container & Footer */
+    --form-container-bg: #1e1e1e;
+    --footer-bg: #222222;
+    --generic-header-bg: var(--header-bg-dark);
+}
+
+/* =========================================
+   3. GLOBAL LAYOUT
+   ========================================= */
+body {
+    font-family: var(--font-family-main);
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--header-text-color);
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 99vh;
+    max-height: 100vh;
+}
+
+.main-content, .content-area, .row {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background-color: var(--bg-color);
+}
+
+/* Hilfsklassen */
+.d-flex { display: flex; align-items: center; }
+.custom-margin { margin: 0 15px; }
+.height-full { height: 100vh; }
+.greyed-out { color: grey; opacity: 0.5; pointer-events: none; }
+
+/* =========================================
+   4. HEADER & NAVIGATION
+   ========================================= */
+
+/* Der Haupt-Header (angepasst: Dunkel mit Blau) */
+.generic-header {
+    background: var(--generic-header-bg) !important;
+    color: var(--main-brand-color) !important;
+
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    /* Blaue Linie & Schatten */
+    border-bottom: 3px solid var(--main-brand-color);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Navigation Leiste */
+.navbar {
+    background-color: #343a40 !important; /* Bootstrap Dark Grey */
+    flex-wrap: nowrap;
+}
+
+.navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Aktiver Link in der Navigation (Blau) */
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .show > .nav-link {
+    color: var(--main-brand-color) !important;
+    font-weight: bold;
+    border-bottom: 2px solid var(--main-brand-color);
+}
+
+/* Logout Button */
+#logoutButton {
+    height: 38px;
+    line-height: 38px;
+    padding: 0 .75rem;
+}
+
+/* Info Icon im Header (Blau gefärbt) */
+#helpIcon {
+    background-color: transparent;
+    /* CSS Filter Generator für das Blau rgb(0, 147, 209) */
+    filter: invert(53%) sepia(63%) saturate(2385%) hue-rotate(166deg) brightness(95%) contrast(101%);
+    border: 1px solid var(--main-brand-color);
+    border-radius: 50%;
+    width: 2.3em;
+    height: 2.3em;
+    margin-left: auto; /* Push to right if needed */
+    margin-right: 0.5em;
+    background-size: cover;
+}
+
+/* =========================================
+   5. FORMS & BUTTONS
+   ========================================= */
+.form-group { margin: 1em 0; }
+label, input { display: block; margin-bottom: 0.5em; }
+
+/* Standard Button */
+.btn-primary {
+    background-color: var(--input-submit-bg);
+    border: none;
+    color: white;
+}
+.btn-primary:hover {
+    background-color: var(--input-submit-hover-bg);
+}
+
+/* Login Button Specific */
+#loginButton {
+    cursor: pointer;
+    background: var(--input-submit-bg);
+    color: white;
+    border: none;
+    padding: 0.6em;
+}
+#loginButton:hover { background: var(--input-submit-hover-bg); }
+
+/* Form Container */
+.form-container {
+    background: var(--form-container-bg);
+    padding: 2em;
+    border-radius: 8px;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.5); /* Weicherer Schatten */
+    width: 100%;
+    max-width: 500px;
+    color: var(--header-text-color);
+}
+
+/* Toggle Switch (Checkbox) */
+.switch { position: relative; display: block; width: 60px; height: 34px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute; cursor: pointer;
+    background-color: #ccc; border-radius: 34px;
+    top: 0; left: 0; right: 0; bottom: 0;
+    transition: 0.4s;
+}
+.slider:before {
+    position: absolute; content: "";
+    height: 26px; width: 26px;
+    background-color: white; border-radius: 50%;
+    left: 4px; bottom: 4px; transition: 0.4s;
+}
+/* Active State Slider */
+input:checked + .slider { background-color: var(--main-brand-color); }
+input:focus + .slider { box-shadow: 0 0 1px var(--main-brand-color); }
+input:checked + .slider:before { transform: translateX(26px); }
+
+
+/* =========================================
+   6. TABLES (MODERNISIERT)
+   ========================================= */
+/* Reset & Basis */
+table, .table-bordered {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px; /* Abstand zwischen Zeilen */
+    border: none !important;
+    margin-top: 20px;
+}
+
+/* Tabellenkopf */
+thead th, .table-bordered th, table thead th {
+    background-color: #2c3034 !important; /* Dunkelgrau */
+    color: #ffffff !important;
+    border: none !important;
+    border-bottom: 2px solid var(--main-brand-color) !important; /* Blaue Linie */
+    padding: 12px 15px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Tabellenkörper */
+table tbody { color: var(--header-text-color); }
+
+tbody tr {
+    background-color: #1e2124; /* Dunkle Zeile */
+    transition: background-color 0.2s;
+}
+/* Alternierende Farben für bessere Lesbarkeit */
+tbody tr:nth-child(even) { background-color: #25282c; }
+
+tbody tr:hover {
+    background-color: #2c3034; /* Hover Effekt */
+}
+
+td, .table-bordered td {
+    border: none !important;
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+/* Runde Ecken für Zeilen (Optional, sieht modern aus) */
+tbody tr td:first-child { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+tbody tr td:last-child { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+
+/* Ausgewählte Elemente in Tabellen/Listen (Liveticker, Profile etc.) */
+.selected-profile,
+.selected-liveticker,
+.stationsgruppentable tbody tr.selected-stationgruppe {
+    background-color: var(--main-brand-color) !important;
+    color: white !important;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+#stations-list table tbody tr.selected-station {
+    background-color: var(--main-brand-color) !important;
+    color: white !important;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+
+/* =========================================
+   7. LISTS & SIDEBARS (Profile, etc.)
+   ========================================= */
+/* Styling für die Listen links, auch wenn Struktur in profilgruppen.css ist */
+.profile-list, .stations-list {
+    background-color: #1a1d20;
+    border-right: 1px solid #333;
+    padding-top: 10px;
+}
+
+
+.profile-list {
+    flex-grow: 1; /* Sorgt dafür, dass die profile-list den verfügbaren Platz einnimmt */
+    overflow-y: auto; /* Fügt Scroll hinzu, wenn der Inhalt zu lang ist */
+    flex: 1;
+    /*border-right: 1px solid #ccc;*/
+    overflow-x: hidden;
+    overflow-y: auto; /* Für Scroll, falls es viele Profile gibt */
+    /*padding: 10px;*/
+    padding-left: 0 !important;
+    color: #4CAF50;
+    height: calc(100vh - 240px);  /* Höhe des Viewports minus Höhe von Header, Footer und zusätzlichem Abstand */
+}
+
+.profile-item {
+    padding: 10px 15px;
+    margin: 2px 5px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    color: #aaaaaa;
+}
+
+.profile-item:hover {
+    background-color: rgba(255,255,255,0.05);
+    color: #fff;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   8. MODALS & POPUPS
+   ========================================= */
+.modal-content {
+    color: var(--header-text-color);
+    background: #2b2b2b; /* Heller als Background, damit es sich abhebt */
+    border: 1px solid #444;
+}
+
+.modal-header {
+    border-bottom: 1px solid #444;
+}
+.modal-footer {
+    border-top: 1px solid #444;
+}
+
+/* Close Button weiß machen */
+.btn-close {
+    filter: invert(1);
+}
+
+#result-modal-popup {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    background-color: #333;
+    border: 1px solid var(--main-brand-color);
+    z-index: 1000;
+    color: white;
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   9. ICONS & MISC
+   ========================================= */
+/* Weiße Icons für Dark Mode */
+.edit-icon, .trash-icon, .profilgruppe-trash-icon,
+.download-icon, .eye-icon, .add-icon,
+.edit-icon-header, .trash-icon-header {
+    filter: invert(100%);
+    cursor: pointer;
+    max-width: 20px; max-height: 20px;
+}
+.download-icon, .eye-icon { margin-left: 10px; }
+
+/* Rotes Trash Icon für spezielle Fälle */
+.trash-icon-title {
+    max-width: 30px; max-height: 30px;
+    margin-left: 0.5em;
+    background-color: #dc3545;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+/* Button-Icons (Hintergrundbilder) */
+#btnaddStationsgruppe, #btnDelStationsgruppe,
+#btnaddStation, #btnDelStation,
+#editGruppenrechteButton_stationsgruppen,
+#editGruppenrechteButton_profil,
+#btneditProfilgruppe, #btndelProfilgruppe {
+    background-size: cover;
+    background-position: center;
+    width: 2.5em; height: 2.5em;
+    margin: 0 0.2em;
+}
+
+
+/* =========================================
+   10. FOOTER
+   ========================================= */
+.footer {
+    text-align: center;
+    padding: 1em;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 1000;
+    background-color: var(--footer-bg);
+    color: var(--text-color-muted);
+    font-size: 0.9em;
+    border-top: 1px solid #333;
+}
+
+
+/* Sortable Kram START */
+
+/* Das Element, das gerade gezogen wird */
+.sortable-chosen {
+    background-color: #d3d3d3; /* Dunklere Hintergrundfarbe */
+    color: #fff; /* Weißer Text */
+}
+
+/* Das Platzhalterelement, das den zukünftigen Platz des Elements anzeigt */
+.sortable-ghost {
+    background-color: #a9a9a9; /* Noch dunklere Hintergrundfarbe */
+    color: #fff; /* Weißer Text */
+    opacity: 0.7; /* Leicht durchsichtig */
+}
+
+/* Sortable Kram ENDE */

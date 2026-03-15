@@ -1,0 +1,244 @@
+
+
+/* Stationsgruppen Start */
+
+#stationsgruppenLink-content {
+    display: none;
+}
+
+/* CSS für Sticky-Headers in Tabellen */
+.stations-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #FFF;
+}
+
+/* CSS für Sticky-Headers in Tabellen */
+.stationsgruppentable thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #FFF;
+}
+
+
+
+/* Einheitliche Ränder für die Stationsseiten */
+.table-responsive {
+    height: calc(100vh - 330px); /* gleiche Höhe wie user-table-wrapper */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 10px;
+
+}
+
+
+#stationsgruppen_div, #stations_div {
+    height: calc(100vh - 197px);
+    max-height: calc(100vh - 197px);
+    overflow-y: hidden;
+    overflow-x: hidden;
+}
+
+#btnaddStationsgruppe {
+    background-size: cover;
+    background-position: center;
+    width: 2.5em;
+    height: 2.5em;
+    margin-right: 0.5em;
+}
+
+#btnDelStationsgruppe {
+    visibility: hidden;
+    background-size: cover;
+    background-position: center;
+    width: 2.5em;
+    height: 2.5em;
+    margin-right: 0.5em;
+}
+
+#btnaddStation {
+    visibility: hidden;
+    background-size: cover;
+    background-position: center;
+    width: 2.5em;
+    height: 2.5em;
+    margin-right: 0.5em;
+    margin-left: 0.5em;
+}
+
+#btnDelStation {
+    visibility: hidden;
+    background-size: cover;
+    background-position: center;
+    width: 2.5em;
+    height: 2.5em;
+    margin-right: 0.5em;
+}
+
+#editGruppenrechteButton_stationsgruppen {
+    background-size: cover;
+    background-position: center;
+    width: 2.5em;
+    height: 2.5em;
+    margin-left: 1.0em;
+    margin-right: 0.5em;
+}
+/*
+.stationsgruppentable tbody tr.default-background {
+    background-color: grey;
+}*/
+
+
+
+.stationsgruppentable tbody tr td {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    display: flex;
+    flex-wrap: wrap;
+
+}
+
+
+/* Stile für die umrandete ID */
+#umrandet {
+    /*border: 1px solid #ccc;*/
+    /*padding-bottom: 10px;*/
+    height: calc(100vh - 197px);
+    max-height: calc(100vh - 197px); /* Höhe des Viewports minus Höhe von Header, Footer und zusätzlichem Abstand */
+    /*overflow-y: auto; /* Ermöglicht das Scrollen innerhalb der Tabelle, falls zu viel Inhalt vorhanden ist */
+    overflow-y: hidden;
+    overflow-x: hidden; /* Verhindert horizontalen Scrollbalken */
+    /*--bs-gutter-x: 0rem !important;
+    margin-right: -0.1rem !important;*/
+    /*padding-left: 3em;
+    padding-right: 3em;*/
+    padding-left: clamp(12px, 2vw, 24px);
+    padding-right: clamp(12px, 2vw, 24px);
+    box-sizing: border-box;
+}
+
+
+.stationsgruppenZuStationenTable {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: calc(-1 * var(--bs-gutter-y));
+    margin-right: calc(-.5 * var(--bs-gutter-x));
+    margin-left: calc(-.5 * var(--bs-gutter-x));
+}
+
+.checkBoxstationsgruppenZuStationenTable {
+    margin-top: calc(.2 * var(--bs-gutter-x));
+    margin-left: calc(.3 * var(--bs-gutter-x));
+}
+
+
+#saveZuordnungStationsgruppen {
+
+    background-size: cover;
+    background-position: center;
+    width: 40px;
+    height: 40px;
+}
+
+
+#stationsgruppenDiv {
+    height: calc(100vh - 200px);
+    max-height: calc(100vh - 200px);
+    overflow-y: hidden;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background-color: var(--bg-color); /* oder gewünschte Farbe */
+    margin: 0px !important;
+    /*margin-top: 1em !important;*/
+}
+
+
+.checkBoxstationZuStationsgruppenTable {
+    margin-top: calc(.2 * var(--bs-gutter-x));
+    margin-left: calc(.3 * var(--bs-gutter-x));
+}
+#zuordnungsmodus_col{
+  padding: 0 !important;
+}
+
+/* Basis: subtil + etwas größere Schrift */
+.zuordnungsmodus-hint{
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: .55rem .65rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+
+  color: rgba(238,238,238,0.92);
+  font-size: 1.22rem;      /* etwas größer */
+  line-height: 1.5;
+}
+
+/* Für die Mitte: untereinander stapeln, damit es sicher reinpasst */
+.zuordnungsmodus-hint--between{
+  width: 100%;
+  max-width: 100%;
+  margin-top: 1.35rem;     /* optisch passend zur H2-Zeile */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.zuordnungsmodus-hint--between .badge{
+  font-size: .82rem;
+  font-weight: 700;
+  opacity: .9;
+}
+
+.zuordnungsmodus-hint--between #zuordnungsmodusText{
+  opacity: .85;
+  word-break: break-word;
+}
+
+/* IP-Suche Toggle im Stations-Suchfeld an Dark-UI anpassen */
+#stations_div .input-group .ip-search-toggle {
+  background-color: #1e2124;         /* wie Tabellen-Zeilen */
+  color: rgba(238, 238, 238, 0.9);
+  border: 1px solid #333;
+  height: 38px;                      /* passt zu Bootstrap Input/Button */
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  white-space: nowrap;
+}
+
+/* Checkbox-Optik + Brandfarbe */
+#stationsSearchIpToggle {
+  margin: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--main-brand-color); /* moderner Browser: Brandfarbe */
+}
+
+/* Fallback / schönerer Look auf manchen Browsern */
+#stationsSearchIpToggle:checked {
+  background-color: var(--main-brand-color);
+  border-color: var(--main-brand-color);
+}
+
+/* Label etwas dezenter */
+#stations_div .ip-search-toggle span {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Stationsgruppen ENDE */

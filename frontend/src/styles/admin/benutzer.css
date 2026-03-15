@@ -1,0 +1,35 @@
+#benutzerLink-content {
+    display: none;
+}
+
+.add-icon {
+    filter: invert(100%);  /* schwarzes Bild weiß machen */
+    cursor: pointer;
+    max-width: 20px;
+    max-height: 20px;
+}
+
+#benutzerDiv {
+    height: calc(100vh - 200px);
+    max-height: calc(100vh - 200px); /* Höhe des Viewports minus Höhe von Header, Footer und zusätzlichem Abstand */
+    overflow-y: hidden;
+    overflow-x: hidden; /* Verhindert horizontalen Scrollbalken */
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background-color: var(--bg-color);
+    margin: 0px !important;
+    margin-top: 1em !important;
+}
+
+.user-table-wrapper {
+    height: calc(100vh - 290px);
+    max-height: calc(100vh - 290px); /* Höhe des Viewports minus Höhe von Header, Footer und zusätzlichem Abstand */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.custom-margin {
+    margin: 0 15px;
+}
+

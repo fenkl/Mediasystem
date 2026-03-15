@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login • Mediasystem Admin</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  </head>
+  <body>
+    <header class="generic-header text-white text-center py-3">
+      <h1>Admin MediaPCs</h1>
+    </header>
+
+    <div id="loginDiv" class="d-flex justify-content-center align-items-center vh-100">
+      <div class="form-container p-4" style="min-width: 320px; max-width: 420px; width: 100%;">
+        <h2 class="mb-3">Login</h2>
+
+        <div id="alertBox" class="alert d-none" role="alert"></div>
+
+        <form id="loginForm" class="form-group" novalidate>
+          <div class="mb-3">
+            <label for="username" class="form-label">Benutzername:</label>
+            <input type="text" id="username" name="username" class="form-control" required autocomplete="username" />
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Passwort:</label>
+            <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password" />
+          </div>
+          <div class="mb-3 d-grid">
+            <button id="loginButton" type="submit" class="btn btn-primary">
+              <span class="btn-text">Login</span>
+              <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer bg-dark text-white text-center py-3">
+      Copyright © <span id="footer-year"></span> -- GmbH
+    </footer>
+
+    <!-- App -->
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/src/admin/login.js"></script>
+  </body>
+</html>

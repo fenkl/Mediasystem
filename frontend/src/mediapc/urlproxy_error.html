@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mediasystem – Fehler</title>
+  <style>
+    :root{
+      --brand: rgb(0,147,209);
+      --bg: #0f1115;
+      --card: #151a22;
+      --border: #2b3442;
+      --text: #e9eef5;
+      --muted: rgba(233,238,245,.75);
+      --danger: #ff6b6b;
+    }
+    html,body{height:100%;margin:0}
+    body{
+      background: radial-gradient(1200px 700px at 30% 20%, rgba(0,147,209,.18), transparent 60%),
+                  radial-gradient(900px 600px at 80% 30%, rgba(255,107,107,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      font-family: Arial, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .wrap{
+      width:min(1100px, 92vw);
+      border:1px solid var(--border);
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(21,26,34,.92), rgba(21,26,34,.98));
+      box-shadow: 0 10px 35px rgba(0,0,0,.45);
+      overflow:hidden;
+    }
+    .top{
+      display:flex; gap:16px; align-items:center;
+      padding:18px 20px;
+      border-bottom:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+    }
+    .logo{
+      width:64px;height:64px;border-radius:14px;
+      background: rgba(0,0,0,.25);
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(0,147,209,.35);
+      overflow:hidden;
+    }
+    .logo img{width:90%;height:90%;object-fit:contain}
+    .brandline{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .brandline .sys{font-size:14px;color:var(--muted);letter-spacing:.6px}
+    .brandline .title{font-size:22px;font-weight:800;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .content{padding:20px}
+    h1{margin:0 0 8px;font-size:28px;color:var(--danger)}
+    p{margin:10px 0;font-size:18px;line-height:1.45}
+    .code{
+      margin-top:10px;padding:12px 14px;border-radius:12px;
+      background:#0f131a;border:1px solid rgba(0,147,209,.25);
+      color:#a9d6ff;font-family: ui-monospace, Menlo, Consolas, monospace;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+    .footer{
+      padding:14px 20px;border-top:1px solid var(--border);
+      color:var(--muted);font-size:14px;
+      display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    }
+    .bar{height:6px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:14px;border:1px solid rgba(255,255,255,.06)}
+    .bar>div{height:100%;width:100%;background:linear-gradient(90deg,var(--brand),rgba(0,147,209,.45));transform-origin:left;transform:scaleX(1)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><img id="mlogo" src="/img/mediasystem_logo.png" alt="Mediasystem"></div>
+      <div class="brandline">
+        <div class="sys">Admin Mediasystem</div>
+        <div class="title">-- Mediasystem</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h1 id="title">Inhalt konnte nicht geladen werden</h1>
+      <p id="detail">Bitte Netzwerk/Zielserver prüfen. Anzeige läuft automatisch weiter.</p>
+      <div id="url" class="code" style="display:none"></div>
+      <div class="bar" id="bar" style="display:none"><div id="pbar"></div></div>
+    </div>
+
+    <div class="footer">
+      <div id="status">Status: –</div>
+      <div id="hint">Anzeige läuft automatisch weiter.</div>
+    </div>
+  </div>
+  <script type="module" src="/src/mediapc/urlproxy_error.js"></script>
+</body>
+</html>

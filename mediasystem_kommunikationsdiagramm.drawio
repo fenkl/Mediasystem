@@ -1,0 +1,291 @@
+<mxfile host="drawio..corp" agent="Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0" version="28.1.1">
+  <diagram name="Page-1" id="HAZhwtn9IWA8OhqgQTv8">
+    <mxGraphModel dx="2220" dy="1163" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-1" value="Client (Browser)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="150" height="1429" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-2" value="Docker Host Interface&#xa;(Port 26015)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" vertex="1" parent="1">
+          <mxGeometry x="288" y="20" width="184" height="1429" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-3" value="Frontend Container&#xa;(Nginx :80)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" vertex="1" parent="1">
+          <mxGeometry x="551" y="20" width="167" height="1429" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-4" value="Backend Container&#xa;(Flask :26015)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" vertex="1" parent="1">
+          <mxGeometry x="858" y="20" width="163" height="1429" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-5" value="" style="points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0}" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-4">
+          <mxGeometry x="76" y="400" width="10" height="455" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-6" value="Externe Services&#xa;(DB / S3 / Proxy)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};size=65;" vertex="1" parent="1">
+          <mxGeometry x="1178" y="20" width="150" height="1429" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-7" value="par" style="shape=umlFrame;dashed=1;pointerEvents=0;dropTarget=0;strokeColor=#B3B3B3;height=20;width=30" vertex="1" parent="1">
+          <mxGeometry x="924" y="489" width="340" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-8" value="[Netzwerkverbindungen&#xa;Backend]" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-7">
+          <mxGeometry x="30" width="310" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-9" value="" style="shape=line;dashed=1;whiteSpace=wrap;verticalAlign=top;labelPosition=center;verticalLabelPosition=middle;align=center;strokeColor=#B3B3B3;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-7">
+          <mxGeometry y="182" width="340" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-10" value="TCP Syn / HTTP Request&#xa;Destination: [Host-IP]:26015" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-1" target="LNJKd_YsIIpuDFmZW5Wt-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="246" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-11" value="1" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-10">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="-150" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-12" value="Port Forwarding / NAT&#xa;Target: [Container-IP]:80" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-2" target="LNJKd_YsIIpuDFmZW5Wt-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="516" y="276" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-13" value="2" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-12">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="-134.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-14" value="HTTP Request (Inter-Container)&#xa;URL: http://backend:26015/..." style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-3" target="LNJKd_YsIIpuDFmZW5Wt-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="795" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-15" value="3" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-14">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="-160" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-16" value="TCP Connect (Datenbank)" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-5" target="LNJKd_YsIIpuDFmZW5Wt-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1107" y="592" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-17" value="4" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-16">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="-162.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-18" value="Data Stream" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-6" target="LNJKd_YsIIpuDFmZW5Wt-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="646" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-19" value="5" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-18">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="148.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-20" value="HTTPS Request (S3 Storage)" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-5" target="LNJKd_YsIIpuDFmZW5Wt-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1107" y="725" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-21" value="6" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-20">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="-162.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-22" value="Data Stream" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-6" target="LNJKd_YsIIpuDFmZW5Wt-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="779" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-23" value="7" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-22">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="148.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-24" value="HTTP Response (JSON/Data)&#xa;Status: 200 OK" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-5" target="LNJKd_YsIIpuDFmZW5Wt-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="796" y="865" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-25" value="8" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-24">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="144" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-26" value="Handover Response" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-3" target="LNJKd_YsIIpuDFmZW5Wt-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="519" y="919" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-27" value="9" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-26">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="120.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-28" value="HTTP Response" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-2" target="LNJKd_YsIIpuDFmZW5Wt-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="249" y="973" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-29" value="10" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-28">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="136" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-30" value="HTTP Request (GET /index.js)&#xa;Destination: [Host-IP]:26015" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-1" target="LNJKd_YsIIpuDFmZW5Wt-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="246" y="1098" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-31" value="11" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-30">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="-150" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-32" value="Forward to Container:80" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-2" target="LNJKd_YsIIpuDFmZW5Wt-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="516" y="1152" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-33" value="12" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-32">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="-134.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-34" value="Serve from /usr/share/nginx/html" style="curved=1;dashed=1;dashPattern=2 3;endArrow=block;rounded=0;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-3" target="LNJKd_YsIIpuDFmZW5Wt-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="685" y="1206" />
+              <mxPoint x="685" y="1236" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-35" value="13" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-34">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="-57" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-36" value="HTTP Response" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-3" target="LNJKd_YsIIpuDFmZW5Wt-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="519" y="1290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-37" value="14" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-36">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="120.5" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-38" value="HTTP Response" style="verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;dashed=1;dashPattern=2 3;endArrow=block;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-2" target="LNJKd_YsIIpuDFmZW5Wt-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="249" y="1344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-39" value="15" style="ellipse;aspect=fixed;fillColor=#000000;align=center;fontColor=#FFFFFF;" vertex="1" parent="LNJKd_YsIIpuDFmZW5Wt-38">
+          <mxGeometry width="14" height="14" relative="1" as="geometry">
+            <mxPoint x="136" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-40" value="Szenario: API Request (z.B. /api/mediapc/next)" style="fillColor=#ffff88;strokeColor=#9E916F;" vertex="1" parent="1">
+          <mxGeometry x="70" y="95" width="1208" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-41" value="Nginx Routing:&#xa;Location /api/ matcht" style="fillColor=#ffff88;strokeColor=#9E916F;" vertex="1" parent="1">
+          <mxGeometry x="659" y="296" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-42" value="Backend benötigt externe Daten" style="fillColor=#ffff88;strokeColor=#9E916F;" vertex="1" parent="1">
+          <mxGeometry x="964" y="440" width="264" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-43" value="Szenario: Statische Assets (JS/CSS)" style="fillColor=#ffff88;strokeColor=#9E916F;" vertex="1" parent="1">
+          <mxGeometry x="70" y="993" width="1208" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-44" value="Docker Swarm Node" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="24" y="1597" width="557" height="567" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-45" value="Docker Overlay Network &#39;mediasystem&#39;" style="whiteSpace=wrap;strokeWidth=2;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="39" y="1812" width="517" height="327" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-46" value="Client Browser / PC" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="197" y="1470" width="200" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-47" value="S3 Storage / MinIO" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="199" y="2250" width="196" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-48" value="Datenbank SQL" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="2238" width="129" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-49" value="HTTP Proxy&#xa;192.168.1.32:3130" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="445" y="2238" width="194" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-50" value="Host Port&#xa;26015" style="ellipse;aspect=fixed;strokeWidth=2;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="256" y="1622" width="82" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-51" value="Frontend Service:&#xa;Container Port: 80&#xa;Image: mediasystem_frontend" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="202" y="1837" width="191" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-52" value="Backend Service&#xa;Container Port: 26015&#xa;Image: mediasystem_backend" style="whiteSpace=wrap;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="189" y="2013" width="217" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-53" value="HTTP / TCP" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-46" target="LNJKd_YsIIpuDFmZW5Wt-50">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-54" value="Port Mapping&#xa;(host:26015 -&gt; container:80)" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-50" target="LNJKd_YsIIpuDFmZW5Wt-51">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-55" value="Nginx Proxy Pass&#xa;http://backend:26015" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-51" target="LNJKd_YsIIpuDFmZW5Wt-52">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-56" value="TCP (DB Port)" style="curved=1;startArrow=none;endArrow=block;exitX=0;exitY=0.88;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-52" target="LNJKd_YsIIpuDFmZW5Wt-48">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="84" y="2140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-57" value="HTTPS / 443" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=-0.01;rounded=0;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-52" target="LNJKd_YsIIpuDFmZW5Wt-47">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LNJKd_YsIIpuDFmZW5Wt-58" value="HTTP / 3130" style="curved=1;startArrow=none;endArrow=block;exitX=1;exitY=0.82;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="LNJKd_YsIIpuDFmZW5Wt-52" target="LNJKd_YsIIpuDFmZW5Wt-49">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="542" y="2140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/base.css') }}">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+    <!-- Jquery lokal (wird von Bootstrap JS benötigt)-->
+    <script src="{{ url_for('static', filename='js/jquery-3.7.1.min.js') }}"></script>
+
+    <!-- Optional: Bootstrap JavaScript (for tooltips, popovers, etc.) -->
+    <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Mediasystem</title>
+</head>
+<body>
+    <div class="main-content bg-dark text-white">
+
+
+        <div class="container mt-5" style="color: #f8f9fa;">
+            <div class="row">
+                <div class="col-md-12 text-center" style="background-color: #343a40; padding: 20px; border-radius: 15px;"> <!-- Dunkler Hintergrund, Padding und abgerundete Ecken -->
+                    <h1>Seite nicht gefunden (404)</h1>
+                    <p>Die angeforderte Seite konnte nicht gefunden werden.</p>
+                    <img src="{{ url_for('static', filename='gifs/not_found.gif') }}" alt="Seite nicht gefunden" style="width: 300px; height: 300px;">
+                    <div class="mt-4">
+                        <a href="{{ url_for('admin.index') }}" class="btn btn-light">Zurück zum Dashboard</a> <!-- Hellen Button für Kontrast verwenden -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    <footer class="footer bg-dark text-white text-center py-3">
+        Copyright &copy; 2024 -- GmbH
+    </footer>
+    </div>
+
+</body>
+
+</html>
+

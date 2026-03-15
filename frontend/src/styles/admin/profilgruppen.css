@@ -1,0 +1,350 @@
+.h2-img-wrapper {
+    display: flex;
+    align-items: center; /* Optional, für vertikale Zentrierung */
+}
+
+#btneditProfilgruppe {
+    background-size: cover;
+    background-position: center;
+    width: 2.5em;
+    height: 2.5em;
+    margin-left: 1em;
+}
+
+#btndelProfilgruppe {
+    background-size: cover;
+    background-position: center;
+    width: 2.5em;
+    height: 2.5em;
+    margin-left: 0.5em;
+}
+
+#profileLink-content {
+    overflow-y: auto;
+    display: none;
+}
+
+#profileRow {
+    margin-right: 0px !important;
+    margin-left: 0px !important;
+
+}
+
+.buttonGroupFunktionen {
+    visibility: hidden;
+}
+
+
+
+.profilauswahl {
+    flex: 1;
+    overflow-y: hidden;
+    /*padding-left: 0 !important;*/
+    /*display: flex;
+    flex-direction: column;  Kinder-Elemente vertikal anordnen
+    height: 100%; /Stelle sicher, dass diese Spalte sich über die gesamte Höhe des Elternelements erstreckt
+    flex-grow: 1;*/
+}
+
+.addProfilgruppeButton {
+    margin-top: auto; /* Schiebt den Button nach unten, wenn Platz verfügbar ist */
+    visibility: hidden;
+    width: 240px;
+}
+.addProfilgruppeButtonContainer {
+    display: flex;
+    justify-content: center;   /* horizontal */
+}
+
+.addButton {
+    background-color: var(--input-submit-bg);
+    border: none;
+}
+
+#profile-content-column {
+    padding-right: calc(var(--bs-gutter-x) * .2);
+    padding-left: calc(var(--bs-gutter-x) * .2);
+}
+
+.profile-content {
+    flex: 1;
+    overflow-y: auto; /* Ermöglicht Scrollen, wenn nötig */
+    overflow-x: hidden;
+    /*padding-bottom: 2em; /* Etwas Platz unten */
+    /*padding: 10px;*/
+    max-height: calc(100vh - 200px); /* Höhe des Viewports minus Höhe von Header, Footer und zusätzlichem Abstand */
+}
+
+
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-plan-table {
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: auto;
+    max-height: 45vh;
+    display: block;   /* macht das Scrollen in tbody möglich */
+}
+
+.custom-separator {
+    height: 2px; /* Dicke des Trenners */
+    background-color: white; /* Farbe des Trenners */
+    margin: 20px 0; /* Abstand oben und unten */
+}
+
+
+#profilgruppen_zu_stationsgruppentable {
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+
+.profile-plan-table tbody tr.is-inactive { opacity: 0.45; }
+
+
+.drag-handle {
+    cursor: move;
+    user-select: none;
+    text-align: center;
+    width: 34px;
+    opacity: 0.8;
+}
+
+#file-upload-container {
+    display: none;
+}
+
+#file-upload-container.form-container.card.p-4 {
+    color: var(--header-text-color);
+    background: var(--bg-color);
+}
+
+.progress-bar {
+    width: 0%;
+}
+
+.clientgruppe-checkbox {
+    cursor: pointer;
+}
+
+#editGruppenrechteButton_profil {
+    background-size: cover;
+    background-position: center;
+    width: 2.5em;
+    height: 2.5em;
+    margin-right: 1em;
+}
+
+.switch {
+  position: relative;
+  display: block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 34px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  background-color: white;
+  border-radius: 50%;
+  left: 4px;
+  bottom: 4px;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #4caf50;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+/* Optional: Fokus-Styling für Tastatur-Nutzer */
+input:focus + .slider {
+  box-shadow: 0 0 1px #4caf50;
+}
+
+.profile-plan-table thead,
+.profile-plan-table tbody,
+.profile-plan-table tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed; /* sorgt für gleichmäßige Spalten */
+}
+
+.profile-plan-table tbody {
+    display: block;
+    overflow-y: auto;
+    max-height: 50vh; /* setzt die maximale Höhe für den Scrollbereich */
+}
+
+.profile-plan-table tbody tr {
+    height: 3em; /* feste Höhe für jede Zeile */
+    line-height: normal; /* vertikale Zentrierung des Inhalts */
+    cursor: default;
+}
+
+.profile-plan-table td {
+    vertical-align: middle;
+}
+
+.profile-plan-table td,
+.profile-plan-table th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 10px;
+}
+
+#profilgruppen_zu_stationsgruppentable {
+    box-sizing: border-box;
+    display: block; /* Erlaubt Scrollbarkeit */
+    overflow-x: auto;
+    max-height: 60vh; /* z.B. 40% der Viewporthöhe */
+    margin-top: 1rem;
+    width: 100%;
+}
+
+#profilgruppen_zu_stationsgruppentable thead,
+#profilgruppen_zu_stationsgruppentable tbody,
+#profilgruppen_zu_stationsgruppentable tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+#profilgruppen_zu_stationsgruppentable tbody {
+    display: block;
+    overflow-y: auto;
+    max-height: 50vh; /* Scrollbarer Bereich */
+}
+
+#profilgruppen_zu_stationsgruppentable tbody tr {
+    height: 3em;
+    line-height: 3em;
+}
+
+#profilgruppen_zu_stationsgruppentable td,
+#profilgruppen_zu_stationsgruppentable th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 10px;
+}
+.greyed-out {
+    opacity: 0.5;
+    pointer-events: none;
+}
+.livetickerSearch {
+    margin-top: 10px;
+}
+
+/* Wrapper begrenzt Breite und verhindert, dass das Layout gesprengt wird */
+.profile-plan-table-wrapper{
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;      /* falls es mal zu eng wird: nur hier scrollen */
+  overflow-y: hidden;
+}
+
+/* Tabelle bleibt immer innerhalb des Containers */
+.profile-plan-table{
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed;   /* wichtig: feste Spaltenlogik */
+}
+
+/* Kopf + Zellen: gleiche Logik, damit Header/Body sauber alignen */
+.profile-plan-table th,
+.profile-plan-table td{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 1 = Drag */
+.profile-plan-table th:nth-child(1),
+.profile-plan-table td:nth-child(1){
+  width: 34px;
+  text-align: center;
+}
+
+/* 2 = Dateityp */
+.profile-plan-table th:nth-child(2),
+.profile-plan-table td:nth-child(2){
+  width: clamp(90px, 12vw, 130px);
+}
+
+/* 3 = Pfad/URL (Restbreite) */
+.profile-plan-table th:nth-child(3),
+.profile-plan-table td:nth-child(3){
+  width: auto;
+}
+
+/* 4 = Dauer */
+.profile-plan-table th:nth-child(4),
+.profile-plan-table td:nth-child(4){
+  width: clamp(110px, 14vw, 160px);
+}
+
+/* 5 = Scrollen */
+.profile-plan-table th:nth-child(5),
+.profile-plan-table td:nth-child(5){
+  width: 100px;
+  text-align: center;
+}
+
+/* 6 = Aktiv */
+.profile-plan-table th:nth-child(6),
+.profile-plan-table td:nth-child(6){
+  width: 70px;
+  text-align: center;
+}
+
+/* 7 = Download */
+.profile-plan-table th:nth-child(7),
+.profile-plan-table td:nth-child(7){
+  width: 44px;
+  text-align: center;
+}
+
+/* 8 = Trash */
+.profile-plan-table th:nth-child(8),
+.profile-plan-table td:nth-child(8){
+  width: 44px;
+  text-align: center;
+}
+
+/* Icons klein halten */
+.trash-icon-table, .trash-icon-header, .download-icon-table{
+  max-width: 16px;
+  max-height: 16px;
+  cursor: pointer;
+}

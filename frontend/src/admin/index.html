@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Mediasystem</title>
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/vendor/flatpickr/flatpickr.min.css">
+    <!--<link rel="icon" type="image/png" href="/android-chrome-512x512.png" />-->
+
+    <!-- Styles werden in main.js geladen
+    <link rel="stylesheet" href="/css/admin/base.css" />
+    <link rel="stylesheet" href="/css/admin/liveticker.css" />
+    <link rel="stylesheet" href="/css/admin/profilgruppen.css" />
+    <link rel="stylesheet" href="/css/admin/stationsgruppen.css" />
+    <link rel="stylesheet" href="/css/admin/benutzer.css" />
+    <link rel="stylesheet" href="/css/admin/main.css" />-->
+  </head>
+  <body>
+    <div class="main-content">
+      <header class="generic-header text-white text-center py-3 position-relative">
+        <h1>Mediasystem</h1>
+        <button type="button"
+                class="btn btn-primary position-absolute top-50 end-0 translate-middle-y"
+                id="helpIcon"
+                style="background-image:url('/img/info.png');">
+        </button>
+
+      </header>
+
+      <!-- NAVBAR -->
+      <nav class="navbar navbar-expand navbar-dark bg-dark sticky-top">
+        <div class="container-fluid overflow-x-auto">
+          <ul class="navbar-nav flex-row flex-nowrap gap-2 ms-0">
+            <li class="nav-item"><a class="nav-link active" id="livetickerLink" href="#">Liveticker</a></li>
+            <li class="nav-item"><a class="nav-link" id="profileLink" href="#">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" id="stationsgruppenLink" href="#">Stationen</a></li>
+            <li class="nav-item" data-admin-only>
+              <a class="nav-link" id="benutzerLink" href="#">Benutzer*innen</a>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-secondary ms-2 flex-shrink-0 text-nowrap" id="logoutButton">Abmelden</button>
+        </div>
+      </nav>
+
+      <!-- LIVETICKER -->
+      <div id="livetickerLink-content" class="content-area overflow-auto">
+        <div class="row" id="livetickerRow">
+          <div id="livetickerContent"></div>
+          <div class="custom-separator"></div>
+          <div id="liveticker_detailContainer" style="display:none;">
+            <h3>Stationsgruppen-Zuordnungen</h3>
+            <input type="text" id="livetickerSearch" class="form-control mb-2" placeholder="Stationsgruppe suchen...">
+            <table id="liveticker_detailTable" class="table-bordered">
+              <thead>
+                <tr>
+                  <th>Stationsgruppen</th>
+                  <th id="livetickerSortZugeordnet" style="cursor:pointer;">Zugeordnet &#x25B2;</th>
+                </tr>
+              </thead>
+              <tbody id="liveticker_detailTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Modal: Liveticker hinzufügen -->
+        <div class="modal" tabindex="-1" role="dialog" id="addLivetickerModal">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Neuen Liveticker hinzufügen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group">
+                  <label for="livetickerName">Name:</label>
+                  <textarea maxlength="255" class="form-control" id="livetickerName" required></textarea>
+                  <label for="livetickerText">Text:</label>
+                  <textarea class="form-control" id="livetickerText" required></textarea>
+                  <label for="startDate">Start (Datum und Uhrzeit):</label>
+                  <input type="text" class="form-control date-input-icon" id="startDate" required placeholder="TT.MM.JJJJ, HH:mm">
+                  <label for="endDate">Ende (Datum und Uhrzeit):</label>
+                  <input type="text" class="form-control date-input-icon" id="endDate" required placeholder="TT.MM.JJJJ, HH:mm">
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button onclick="saveNewLiveticker()" type="button" class="btn btn-primary modal-save-button">Speichern</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILGRUPPEN -->
+      <div id="profileLink-content" class="content-area overflow-auto">
+        <div class="row" id="profileRow">
+          <div class="profilauswahl col-md-2 bg-dark">
+            <div class="profile-list"></div>
+            <div id="addProfilgruppeButtonContainer" class="addProfilgruppeButtonContainer">
+              <button type="button" onclick="addProfilgruppe()" class="addProfilgruppeButton btn btn-primary" id="addProfilgruppeButton">Profilgruppe hinzufügen</button>
+            </div>
+          </div>
+
+          <div class="col-md-10" id="profile-content-column">
+            <div class="profile-content"></div>
+          </div>
+        </div>
+
+        <!-- Modal: Profilgruppe hinzufügen -->
+        <div class="modal" tabindex="-1" role="dialog" id="addProfilgruppeModal">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Profilgruppe hinzufügen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group">
+                  <label for="profilgruppenname">Name der Profilgruppe:</label>
+                  <input type="text" class="form-control" id="profilgruppenname" placeholder="min. 4 Zeichen" required>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button onclick="saveNewProfilgruppe()" type="button" class="btn btn-primary modal-save-button" id="saveNewProfilgruppe">OK</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal: Profilgruppe bearbeiten -->
+        <div class="modal" tabindex="-1" role="dialog" id="editProfilgruppeModal">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Profilgruppe bearbeiten</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group">
+                  <label for="neuerprofilgruppenname">Name der Profilgruppe:</label>
+                  <input type="text" class="form-control" id="neuerprofilgruppenname" placeholder="min. 4 Zeichen" required>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button onclick="saveeditedProfilgruppe()" type="button" class="btn btn-primary modal-save-button" id="saveEditedProfilgruppe">OK</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal: Profilelement bearbeiten -->
+        <div class="modal" tabindex="-1" role="dialog" id="editModal">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Profilelement bearbeiten</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group">
+                  <label for="spalte_dateityp">Dateityp:</label>
+                  <input type="text" class="form-control" id="spalte_dateityp" readonly>
+                  <label for="spalte_pfad">Pfad / URL:</label>
+                  <div class="form-group d-flex align-items-center">
+                    <input type="text" class="form-control" id="spalte_pfad" readonly>
+                    <img src="/img/download.png" class="download-icon" alt="download">
+                  </div>
+                  <div class="row" id="spalte_scroll_switch">
+                    <div class="col-6"><p>Scrollen erlauben?</p></div>
+                    <div class="col-6">
+                      <label for="spalte_url_scroll" class="switch">
+                        <input type="checkbox" id="spalte_url_scroll">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <label for="spalte_dauer">Anzeigedauer (in Sekunden):</label>
+                  <input type="number" class="form-control" id="spalte_dauer" required min="1">
+
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button onclick="modalSaveEdit()" type="button" class="btn btn-primary modal-save-button" id="saveChanges">OK</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal: Profilelement hinzufügen (inkl. Upload) -->
+        <div class="modal" tabindex="-1" role="dialog" id="addModal">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Profilelement hinzufügen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group">
+                  <label for="dateityp">Dateityp:</label>
+                  <select class="form-control" id="dateityp" required>
+                    <option value="url" selected>URL</option>
+                    <option value="html">HTML-Datei</option>
+                    <option value="bild">Bild</option>
+                    <option value="video">Video</option>
+                    <option value="pdf">PDF</option>
+                  </select>
+
+                  <label for="url_label">URL:</label>
+                  <input type="text" class="form-control" id="url_label" required>
+
+                  <div class="row" id="url_scroll_switch">
+                    <div class="col-6"><p>Scrollen erlauben?</p></div>
+                    <div class="col-6">
+                      <label for="url_scroll" class="switch">
+                        <input type="checkbox" id="url_scroll">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <label for="dauer">Anzeigedauer (in Sekunden):</label>
+                  <input type="number" class="form-control" id="dauer" required min="1">
+                </div>
+
+                <!-- Upload-Form -->
+                <div id="file-upload-container" class="form-container card p-4">
+                  <form method="post" enctype="multipart/form-data">
+                    <div class="form-group mb-3">
+                      <label for="file" class="form-label">Datei auswählen:</label>
+                      <input type="file" name="file" id="file" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                      <input type="submit" id="btnDateihochladen" value="Datei hochladen" class="btn btn-primary">
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Upload-Progress Modal -->
+                <div class="modal" id="uploadModal" tabindex="-1" role="dialog">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Upload-Vorgang</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                      </div>
+                      <div class="modal-body" id="uploadProgressModal">
+                        <div id="fuchsGifContainer" style="margin-top:20px;text-align:center;"></div>
+                        <p id="fuchsGifText" style="text-align:center;margin-top:20px;">Die Datei wird hochgeladen und geprüft...</p>
+                        <!-- Progressbar -->
+                        <div class="progress mt-3" style="height: 12px;">
+                          <div id="uploadProgressBar"
+                               class="progress-bar progress-bar-striped progress-bar-animated"
+                               role="progressbar"
+                               style="width: 0%;"
+                               aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                            0%
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="modal-footer">
+                <button onclick="SaveNewContent()" type="button" class="btn btn-primary modal-save-button" id="saveNewContent">Hinzufügen</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- STATIONSGRUPPEN -->
+      <div id="stationsgruppenLink-content" class="content-area">
+        <div id="umrandet" class="container-fluid">
+          <div id="stationsgruppenDiv" class="row g-3">
+            <!-- Linke Tabelle mit Stationsgruppen -->
+            <div class="col-12 col-md-5 col-lg-5" id="stationsgruppen_div">
+              <div class="h2-img-wrapper mt-3">
+                <h2 id="h2_stationsgruppen">Stationsgruppen</h2>
+                <button class="btn btn-primary" id="editGruppenrechteButton_stationsgruppen" onclick="editGruppenrechteButton()" style="background-image:url('/img/permissions.png');"></button>
+                <button class="btn btn-primary" id="btnaddStationsgruppe" onclick="addStationsgruppe()" style="background-image:url('/img/add.png');" data-admin-only></button>
+                <button class="btn btn-danger" id="btnDelStationsgruppe" onclick="delStationsgruppe()" style="background-image:url('/img/trash.png');" data-admin-only></button>
+              </div>
+              <br>
+              <div class="input-group mb-2">
+                  <input type="text" id="stationsgruppenMainSearch" class="form-control" placeholder="Stationsgruppe suchen...">
+                  <button class="btn btn-dark" onclick="clearStationsSearch('stationsgruppenMainSearch')"><i>x</i></button>
+              </div>
+              <div class="table-responsive">
+                <table class="stationsgruppentable table"><tbody></tbody></table>
+              </div>
+            </div>
+
+            <!-- Zuordnungsmodus Hint -->
+            <div class="col-12 col-md-2 col-lg-2 d-flex align-items-start justify-content-center" id="zuordnungsmodus_col">
+              <div id="zuordnungsmodusHint" class="zuordnungsmodus-hint zuordnungsmodus-hint--between">
+                <span class="badge bg-secondary" id="zuordnungsmodusBadge">Zuordnung</span>
+                <span id="zuordnungsmodusText">Keine Auswahl</span>
+              </div>
+            </div>
+
+            <!-- Rechte Tabelle mit Stationen -->
+            <div class="col-12 col-md-5 col-lg-5" id="stations_div">
+              <div class="h2-img-wrapper mt-3">
+                <h2 id="h2_stationen">Stationen</h2>
+                <button class="btn btn-primary" id="btnaddStation" onclick="addStation()" style="background-image:url('/img/add.png');" data-admin-only></button>
+              </div>
+              <br>
+              <div class="input-group mb-2">
+                  <input type="text" id="stationsSearch" class="form-control" placeholder="Station suchen...">
+                  <button class="btn btn-dark" onclick="clearStationsSearch('stationsSearch')"><i>x</i></button>
+                  <!-- nur Admin -->
+                  <span class="input-group-text ip-search-toggle" data-admin-only>
+                    <input class="form-check-input mt-0" type="checkbox" id="stationsSearchIpToggle">
+                    <span>IP-Suche</span>
+                  </span>
+              </div>
+              <div id="stations-list" class="table-responsive">
+                <table class="stations-table table"><tbody></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modals: Stationsgruppe/Station hinzufügen -->
+        <div class="modal" tabindex="-1" role="dialog" id="addStationsgruppeModal">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Stationsgruppe hinzufügen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group">
+                  <label for="stationsgruppenname">Name der Stationsgruppe:</label>
+                  <input type="text" class="form-control" id="stationsgruppenname" placeholder="min. 4 Zeichen" required>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button onclick="saveNewStationsgruppe()" type="button" class="btn btn-primary modal-save-button" id="saveNewStationsgruppe">OK</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal" tabindex="-1" role="dialog" id="addStationModal">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Station hinzufügen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group">
+                  <label for="stationsname">Name der Station:</label>
+                  <input type="text" class="form-control" id="stationsname" placeholder="min. 4 Zeichen" required>
+                  <label for="stationsip">IP:</label>
+                  <input type="text" class="form-control" id="stationsip" placeholder="z.B. 192.168.3.110">
+                  <label for="stations_bemerkung">Bemerkung:</label>
+                  <input type="text" class="form-control" id="stations_bemerkung" placeholder="optional">
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button onclick="saveNewStation()" type="button" class="btn btn-primary modal-save-button" id="saveNewStation">OK</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BENUTZER -->
+      <div id="benutzerLink-content" class="content-area" data-admin-only>
+        <div class="container-fluid">
+          <div id="benutzerDiv" class="row">
+            <div class="col-md-5 custom-margin">
+              <h2>Mediasystemnutzer*innen</h2>
+              <div class="input-group mb-2">
+                <input type="text" id="searchSystemUserInput" class="form-control" placeholder="Nach MAID oder Namen suchen...">
+                <div class="input-group-append">
+                  <button class="btn btn-dark" onclick="clearSearch('searchSystemUserInput', loadSystemUsers)"><i>x</i></button>
+                  <button class="btn btn-info" onclick="searchSystemUsers()">Suchen</button>
+                </div>
+              </div>
+              <div class="table-responsive user-table-wrapper">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr><th>MAID</th><th>Vorname</th><th>Nachname</th><th>Rolle</th><th>Aktionen</th></tr>
+                  </thead>
+                  <tbody id="systemUserList"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-md-1"></div>
+
+            <div class="col-md-5 custom-margin">
+              <h2>Mitarbeitende</h2>
+              <div class="input-group mb-2">
+                <input type="text" id="searchEmployeeInput" class="form-control" placeholder="Nach MAID oder Namen suchen...">
+                <div class="input-group-append">
+                  <button class="btn btn-dark" onclick="clearSearch('searchEmployeeInput', loadEmployees)"><i>x</i></button>
+                  <button class="btn btn-info" onclick="searchEmployees()">Suchen</button>
+                </div>
+              </div>
+              <div class="table-responsive user-table-wrapper">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr><th>MAID</th><th>Vorname</th><th>Nachname</th><th>Aktionen</th></tr>
+                  </thead>
+                  <tbody id="employeeList"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin-Confirm Modal -->
+        <div class="modal fade" id="adminConfirmModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="modalLabel">Admin-Rechte bestätigen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+              </div>
+              <div class="modal-body">
+                <p id="modalText">Soll der Benutzer <span id="modalUserName"></span> (MAID: <span id="modalUserMAID"></span>) Admin-Rechte haben?</p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="confirmAdminButton">Ja</button>
+                <button type="button" class="btn btn-danger" id="noAdmin">Nein</button>
+                <button type="button" class="btn btn-secondary" id="cancelButton">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generische Modals -->
+      <div class="modal" tabindex="-1" role="dialog" id="editGruppenRechteModal">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="editGruppenRechteModalTitle"></h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+            </div>
+            <div class="modal-body" id="editGruppenRechteModalBody">
+              <div id="editGruppenRechteModalInhaberAnzeige"></div>
+              <table class="table" id="berechtigungsTabelle">
+                <thead>
+                  <tr><th>Name</th><th>Berechtigung</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+              <button onclick="saveNewGruppenRechte()" type="button" class="btn btn-primary modal-save-button" id="saveNewGruppenRechte">Speichern</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" tabindex="-1" role="dialog" id="modal-sicher">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header"></div>
+            <div class="modal-body" id="modal-sicher-body"><p></p></div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" id="modal-sicher-ja">Ja</button>
+              <button type="button" class="btn btn-secondary" id="modal-sicher-nein">Nein, abbrechen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-modal-popup">Erfolgreich gespeichert</div>
+
+      <div class="modal" tabindex="-1" role="dialog" id="modal-zuordnung-profilgruppe">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal-zuordnung-client-title">Modal title</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+            </div>
+            <div class="modal-body" id="modal-zuordnung-client-body"><p></p></div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <footer class="footer bg-dark text-white text-center py-3">
+        Copyright © <span id="footer-year"></span> -- GmbH
+      </footer>
+
+    </div>
+
+    <!-- Ladekringel für Dateidownload -->
+    <div id="loadingOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+    <div class="spinner-border text-light" role="status" style="width: 4rem; height: 4rem;">
+        <span class="visually-hidden">Laden...</span>
+      </div>
+    </div>
+    <!-- Vendor JS -->
+    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/sortable/sortable.min.js"></script>
+    <script src="/vendor/flatpickr/flatpickr.min.js"></script>
+    <script src="/vendor/flatpickr/de.js"></script>
+
+    <!-- App -->
+    <script type="module" src="/src/admin/main.js"></script>
+  </body>
+</html>

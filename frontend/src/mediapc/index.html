@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MediaPC</title>
+  </head>
+  <body style="margin:0; padding:0; overflow:hidden;"
+        data-mediasystemlogo-img="/img/mediasystem_logo.png">
+    <div>
+      <div id="image-container">
+        <img id="image1" class="fade-image" />
+        <img id="image2" class="fade-image" />
+      </div>
+
+      <div id="video-container">
+        <video id="video1" class="fade-video" muted></video>
+        <video id="video2" class="fade-video" muted></video>
+      </div>
+
+      <div id="iframe-container" style="height:100vh; overflow-y:scroll;"></div>
+    </div>
+
+    <div class="ticker-container">
+      <div class="ticker-wrapper">
+        <div class="ticker-transition" id="ticker-transition">
+          <div id="livetickertext">Liveticker Nachrichten...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="connectionerrorModal">
+      <div style="background:white; padding:15px; border-radius:5px; text-align:center;">
+        <h2 style="font-size:68px; font-weight:bold;">Verbindungsfehler</h2>
+        <p style="font-size:42px; font-weight:bold;">
+          Ein Fehler ist aufgetreten. Versuche, die Seite erneut zu laden...
+        </p>
+      </div>
+    </div>
+
+    <!-- Vite Entry -->
+    <script type="module" src="/src/mediapc/index.js"></script>
+  </body>
+</html>

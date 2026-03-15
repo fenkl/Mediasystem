@@ -1,0 +1,169 @@
+/* Liveticker Start */
+
+#livetickerLink-content {
+    display: none;
+    overflow-y: auto;
+    max-height: calc(100vh - 200px);
+}
+
+#livetickerRow {
+    margin-right: 0px !important;
+    margin-left: 0px !important;
+
+}
+
+
+/*
+#liveTickerTable  {
+    width: 100%;
+    overflow-y: auto;
+    display: block;
+    max-height: calc(100vh - 600px);
+    /*table-layout: fixed; /* Fügt feste Spaltenbreiten hinzu
+}
+*/
+
+/* --- Neue, robuste Variante --- */
+#livetickerContent { width: 100%; }
+#livetickerLink-content,
+#livetickerRow,
+#livetickerContent {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#livetickerContent .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #666;      /* Rahmen "läuft mit" */
+  border-radius: 4px;
+  overflow: auto;               /* scrollt, wenn nötig (x und y) */
+  /*max-height: calc(100vh - 350px); /* Höhe begrenzen, damit nichts übersteht */
+  max-height: 70vh; /* Höhe begrenzen, damit nichts übersteht */
+  background: transparent;
+}
+
+/* Tabelle nutzt verfügbare Breite */
+#liveTickerTable {
+  width: 100%;
+  min-width: 100%;
+  margin-bottom: 0;             /* weil der Wrapper den Rahmen trägt */
+  table-layout: auto;           /* natürlicher Layout-Flow */
+}
+
+/* Zelltext sauber handhaben */
+#liveTickerTable td, #liveTickerTable th {
+  /* Wenn Text umbrechen soll: */
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  /* Wenn einzelne Spalten abgeschnitten werden sollen, nutze:
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  */
+}
+
+/* Spaltenbreiten feinjustieren */
+#liveTickerTable th:nth-child(1) { width: 16rem; }  /* Name */
+#liveTickerTable th:nth-child(2) { width: auto; }   /* Text dehnbar */
+#liveTickerTable th:nth-child(3),
+#liveTickerTable th:nth-child(4) { width: 12rem; }  /* Start/Ende */
+#liveTickerTable th:nth-child(5),
+#liveTickerTable th:nth-child(6) { width: 3rem; }   /* Icons */
+
+
+
+#liveTickerTableBody {
+    width: 100%;
+}
+
+
+#liveTickerTableBody tr {
+    width: 100% !important;
+    cursor: pointer;
+    /*table-layout: fixed;*/
+}
+
+
+
+
+
+/* Stationsgruppenzuordnung */
+#liveticker_detailTable {
+    box-sizing: border-box;
+    display: block; /* wichtig für Scrollfähigkeit */
+    overflow-x: auto;
+    max-height: 60vh;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+#liveticker_detailTable thead,
+#liveticker_detailTable tbody,
+#liveticker_detailTable tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+#liveticker_detailTable tbody {
+    display: block;
+    overflow-y: auto;
+    max-height: 50vh;
+}
+
+#liveticker_detailTable tbody tr {
+    height: 3em;
+    line-height: 3em;
+}
+
+#liveticker_detailTable td,
+#liveticker_detailTable th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 10px;
+}
+
+/* Sticky Header */
+#liveticker_detailTable thead th {
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 2;
+}
+
+/* Optional: Trennlinie */
+#liveticker_detailTable thead {
+    border-bottom: 2px solid #ddd;
+}
+.greyed-out {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.livetickerzuStation-checkbox, .clientgruppe-checkbox {
+    cursor: pointer;
+}
+input[type="checkbox"].clientgruppe-checkbox,
+input[type="checkbox"].livetickerzuStation-checkbox {
+    cursor: pointer;
+}
+.custom-separator {
+    height: 2px; /* Dicke des Trenners */
+    background-color: white; /* Farbe des Trenners */
+    margin: 20px 0; /* Abstand oben und unten */
+}
+
+/* Kalender-Icon für Flatpickr Textfelder */
+.date-input-icon {
+    /* Ein generiertes SVG-Kalendersymbol (Farbe: hellgrau passend zum Darkmode) */
+    background-image: url('/img/calendar.svg');
+    background-repeat: no-repeat;
+    background-position: right 10px center; /* Abstand 10px von rechts, vertikal zentriert */
+    background-size: 18px; /* Größe des Icons */
+    padding-right: 35px !important; /* Verhindert, dass der Text in das Icon läuft */
+    cursor: pointer; /* Zeigt den Hand-Cursor beim Hovern */
+}

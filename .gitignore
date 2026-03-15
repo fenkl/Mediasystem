@@ -1,0 +1,11 @@
+.idea/
+*.pyc
+__pycache__/
+*~
+.gambas/
+*.log
+*.db
+uploads/
+backend/uploads
+backend/s3_tmp
+.env
