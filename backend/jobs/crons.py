@@ -12,14 +12,9 @@ def holeGeburtstageHeute(app):
     with app.app_context():
         try:
             log.info("Hole Geburtstage heute...")
-            # TODO: es werden hier i.d.R. mehr Leute angezeigt, als im MA-Portal, wieso?
             datNow = datetime.now()
             users = Mitarbeiter.query.filter(
                 Mitarbeiter.personalstatus == "eingestellt",
-                Mitarbeiter.standort != "Antalya",
-                Mitarbeiter.standort != "Prishtina",
-                Mitarbeiter.standort != "Istanbul",
-                Mitarbeiter.standort != "Athen",
                 Mitarbeiter.geburtstagsfreigabe == "ja",
                         Mitarbeiter.geburtsdatum.like(f"%-{datNow.strftime('%m-%d')}")
                     ).all()
