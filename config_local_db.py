@@ -24,7 +24,7 @@ class Config:
 
     base_dir = os.path.dirname(os.path.abspath(__file__))
     UPLOAD_FOLDER = os.path.join(base_dir, "uploads")
-    #UPLOAD_FOLDER_AKTUELLER_STAND = os.path.join(base_dir, "aktuellerStand_incoming")
+
     # Konfiguration via Umgebungsvariablen
     DB_USER = os.getenv('DB_USER', 'mediasystem')
     DB_PASSWORD = os.getenv('DB_PASSWORD', 'mediasystem_pw')
@@ -35,8 +35,6 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     TEST = False
 
-    # davon Admins: Anwendungsentwickler, Anwendungsentwicklerin, Teamleiterin Anwendungsentwicklung,
-    # Azubi Anwendungsentwicklung
     ADMINFUNKTIONSIDS = [60, 61, 154, 155]  # 159
 
     DICERLAUBTEDATEIFORMATE = {"bild": ["jpg", "jpeg", "png"],
@@ -48,11 +46,5 @@ class Config:
 
     misc_db_user = base64.b64decode("=").decode("utf-8")
     mis_db_password = base64.b64decode("=").decode("utf-8")
-
-
-    #SQLALCHEMY_BINDS = {
-    #    "milchstrasse_local": f"mysql://{misc_db_user}:{mis_db_password}@192.168.0.80/mediapcs?charset=utf8",
-     #   "projekt_db": f"mysql://{projekt_db_user}:{projekt_db_password}@sonne..corp/...?charset=utf8"
-    #}
 
 
